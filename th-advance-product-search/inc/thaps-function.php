@@ -81,6 +81,15 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Functions' ) ):
 			return $search;
 		}
 
+		// Leave wp-admin list tables / media library searches to core.
+		if ( is_admin() && ! wp_doing_ajax() ) {
+			return $search;
+		}
+
+		if ( ! apply_filters( 'thaps_modify_search_sql', true, $wp_query ) ) {
+			return $search;
+		}
+
 		$start_time = microtime(true);
 		$q         = $wp_query->query_vars;
 		$term      = sanitize_text_field( $q['s'] );
@@ -491,17 +500,19 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Functions' ) ):
 
 		$excerpt = wp_strip_all_tags( get_the_excerpt($id) );
 
-		if ( strlen($excerpt) <= $length ) {
+		// Multibyte safe: a byte based substr() can cut a UTF-8 character in half,
+		// which makes wp_send_json() fail for the whole response.
+		if ( mb_strlen( $excerpt ) <= $length ) {
 
 			return $excerpt;
 
-		} else {
-
-			$excerpte = substr($excerpt, 0, $length);
-			$result   = substr($excerpte, 0, strrpos($excerpte, ' '));
-			return $result . ' ...';
-
 		}
+
+		$excerpte = mb_substr( $excerpt, 0, $length );
+		$space    = mb_strrpos( $excerpte, ' ' );
+		$result   = ( false !== $space ) ? mb_substr( $excerpte, 0, $space ) : $excerpte;
+
+		return $result . ' ...';
 
 	}
 
@@ -766,6 +777,11 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Functions' ) ):
 
             $items = array();
 
+            // Product search needs WooCommerce: fall back to an empty list instead of a fatal error.
+            if ( $select_srch_type == 'product_srch' && ! function_exists( 'wc_get_product' ) ) {
+                wp_send_json( array( 'suggestions' => array( $this->thaps_show_no_result( $no_reult_label ) ) ) );
+            }
+
             if ($select_srch_type=='product_srch'){ 
               $args = array(
                 'posts_per_page'      => $limit,
@@ -832,6 +848,10 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Functions' ) ):
 
                 $product = wc_get_product($result->ID);
 
+                if ( ! $product ) {
+                    continue;
+                }
+
                 $r = array(
                   'value'   => $result->post_title,
                   'title'   => $result->post_title,
@@ -842,7 +862,11 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Functions' ) ):
 
                 if ( $enable_product_image == true) {
 
-                        $r['imgsrc'] = wp_get_attachment_url($product->get_image_id(), 'woocommerce_thumbnail'); 
+                        // wp_get_attachment_url() has no size argument and returned the full size image.
+                        $img_url = wp_get_attachment_image_url( $product->get_image_id(), 'woocommerce_thumbnail' );
+                        if ( $img_url ) {
+                            $r['imgsrc'] = $img_url;
+                        }
 
                 }
                 if ( $enable_product_price == true) {

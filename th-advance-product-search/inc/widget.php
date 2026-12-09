@@ -10,14 +10,7 @@ class Thaps_Widget extends WP_Widget {
              );
 
         parent::__construct('thaps-widget', esc_html__('TH Advance Search Widget','th-advance-product-search'), $widget_ops);
- 
-           add_action( 'widgets_init', function() {
 
-            register_widget( 'Thaps_Widget' );
-
-
-        });
- 
     }
  
     public $args = array(
@@ -29,16 +22,18 @@ class Thaps_Widget extends WP_Widget {
  
     public function widget( $args, $instance ) {
  
-        echo $args['before_widget'];
+        $style = ! empty( $instance['thaps-style'] ) ? $instance['thaps-style'] : 'default_style';
+
+        echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput -- theme markup.
 
         if ( ! empty( $instance['title'] ) ) {
             
-            echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ) . $args['after_title'];
+            echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $instance['title'], $instance, $this->id_base ) ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput
         }
  
-        echo '<div class="thaps-advance-widget-search ' . esc_attr($instance['thaps-style']) .'">';
+        echo '<div class="thaps-advance-widget-search ' . esc_attr( $style ) .'">';
  
-        echo do_shortcode('[th-aps-wdgt layout="' . esc_attr($instance['thaps-style']) . '"]');
+        echo do_shortcode('[th-aps-wdgt layout="' . esc_attr( $style ) . '"]');
  
         echo '</div>';
  
@@ -60,8 +55,8 @@ class Thaps_Widget extends WP_Widget {
           );
 
 
-        $title = ! empty( $instance['title'] ) ? $instance['title'] : esc_html__( '', 'th-advance-product-search' );
-        $text = ! empty( $instance['thaps-style'] ) ? $instance['thaps-style'] : esc_html__( '', 'th-advance-product-search' );
+        // Note: never translate an empty string, gettext returns the .po header for it.
+        $title = ! empty( $instance['title'] ) ? $instance['title'] : '';
         ?>
         <p>
         <label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php echo esc_html__( 'Title:', 'th-advance-product-search' ); ?></label>
@@ -109,7 +104,10 @@ class Thaps_Widget extends WP_Widget {
 }
  
 }
+// widgets_init runs on init priority 1, so the widget has to be registered
+// directly on widgets_init (hooking it from 'init' was too late and the
+// widget never showed up).
 function thaps_widgetinit(){
-    $my_widget = new Thaps_Widget();
+    register_widget( 'Thaps_Widget' );
 }
-add_action('init','thaps_widgetinit');
+add_action( 'widgets_init', 'thaps_widgetinit' );

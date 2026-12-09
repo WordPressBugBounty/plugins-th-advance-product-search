@@ -159,7 +159,7 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 
 	                if( isset($_POST['th_advance_product_search']) ){
 	             	       
-	                      $sanitize_data_array = $this->thaps_form_sanitize($_POST['th_advance_product_search']);
+	                      $sanitize_data_array = $this->thaps_form_sanitize( (array) wp_unslash( $_POST['th_advance_product_search'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field.
 
 	                      update_option('th_advance_product_search',$sanitize_data_array);         
 		            }

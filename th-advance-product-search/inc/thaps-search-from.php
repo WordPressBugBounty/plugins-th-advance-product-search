@@ -13,6 +13,10 @@ $barClass='submit-active';
 
 $icon_clr = esc_html(th_advance_product_search()->get_option( 'icon_clr' ));
 
+// Submit to the same post type the live search uses (was always "product").
+$thaps_srch_type = th_advance_product_search()->get_option( 'select_srch_type' );
+$thaps_post_type = ( 'post_srch' === $thaps_srch_type ) ? 'post' : ( ( 'page_srch' === $thaps_srch_type ) ? 'page' : 'product' );
+
 $uniqueID   = ++ TH_Advance_Product_Search()->searchInstances;
 
 $layoutType = !empty($args['layout'])  ? $args['layout'] : 'default_style';
@@ -63,7 +67,7 @@ if(th_advance_product_search()->get_option('show_submit' )=='0'){
   }?></button> <?php }
 
     ?>
-        <input type="hidden" name="post_type" value="product" />
+        <input type="hidden" name="post_type" value="<?php echo esc_attr( $thaps_post_type ); ?>" />
 
         <span class="label label-default" id="selected_option"></span>
 
@@ -98,7 +102,7 @@ if(th_advance_product_search()->get_option('show_submit' )=='0'){
   </button>
   <?php endif; ?>
 
-        <input type="hidden" name="post_type" value="product" />
+        <input type="hidden" name="post_type" value="<?php echo esc_attr( $thaps_post_type ); ?>" />
 
         <span class="label label-default" id="selected_option"></span>
 
@@ -137,7 +141,7 @@ if(th_advance_product_search()->get_option('show_submit' )=='0'){
   </button>
   <?php endif; ?>
 
-        <input type="hidden" name="post_type" value="product" />
+        <input type="hidden" name="post_type" value="<?php echo esc_attr( $thaps_post_type ); ?>" />
 
         <span class="label label-default" id="selected_option"></span>
 
@@ -183,7 +187,7 @@ if(wp_is_mobile()){
   </button>
   <?php endif; ?>
 
-        <input type="hidden" name="post_type" value="product" />
+        <input type="hidden" name="post_type" value="<?php echo esc_attr( $thaps_post_type ); ?>" />
 
         <span class="label label-default" id="selected_option"></span>
 
@@ -217,7 +221,7 @@ if(wp_is_mobile()){
   </button>
   <?php endif; ?>
 
-        <input type="hidden" name="post_type" value="product" />
+        <input type="hidden" name="post_type" value="<?php echo esc_attr( $thaps_post_type ); ?>" />
 
         <span class="label label-default" id="selected_option"></span>
 

@@ -150,13 +150,13 @@
     };
 
     function _transformResult(response) {
-        return typeof response === 'string' ? $.parseJSON(response) : response;
+        return typeof response === 'string' ? JSON.parse(response) : response;
     };
 
     function _formatResult(suggestion, currentValue) {
         // Do not replace anything if the current value is empty
         if (!currentValue) {
-            return suggestion.value;
+            return thapsEscapeHtml(suggestion.value);
         }
 
         var pattern = '(' + utils.escapeRegExChars(currentValue) + ')';
@@ -272,7 +272,7 @@
         $(this).on('submit.thapsAutocomplete', function (e) {
             var $form = $(this);
             var $input = $form.find('.thaps-search-autocomplete');
-            var value = $.trim($input.val());
+            var value = String($input.val() || '').trim();
 
             if (!value) {
                 e.preventDefault();
@@ -604,7 +604,7 @@ $container.css(styles);
                 return value;
             }
             parts = value.split(delimiter);
-            return $.trim(parts[parts.length - 1]);
+            return String(parts[parts.length - 1] || '').trim();
         },
 
         getSuggestionsLocal: function (query) {
@@ -683,7 +683,7 @@ $container.css(styles);
 
                     $form.fadeIn(100, function () {
                         $arrow.show(); 
-                        $input.focus();
+                        $input.trigger('focus');
                     });
 
                 }
@@ -711,7 +711,7 @@ $container.css(styles);
 
             params = options.ignoreParams ? null : options.params;
 
-            if ($.isFunction(options.lookup)){
+            if ((typeof options.lookup === 'function')){
                 options.lookup(q, function (data) {
                     that.suggestions = data.suggestions;
                     that.suggest();
@@ -723,7 +723,7 @@ $container.css(styles);
             if (that.isLocal) {
                 response = that.getSuggestionsLocal(q);
             } else {
-                if ($.isFunction(serviceUrl)) {
+                if ((typeof serviceUrl === 'function')) {
                     serviceUrl = serviceUrl.call(that.element, q);
                 }
                 cacheKey = serviceUrl + '?' + $.param(params || {});
@@ -798,7 +798,7 @@ $container.css(styles);
             var that = this,
                 container = $(that.suggestionsContainer);
 
-            if ($.isFunction(that.options.onHide) && that.visible) {
+            if ((typeof that.options.onHide === 'function') && that.visible) {
                 that.options.onHide.call(that.element, container);
             }
 
@@ -1012,7 +1012,7 @@ $container.css(styles);
             noSuggestionsContainer.detach();
             container.html(html);
 
-            if ($.isFunction(beforeRender)) {
+            if ((typeof beforeRender === 'function')) {
                 beforeRender.call(that.element, container, that.suggestions);
             }
 
@@ -1046,7 +1046,7 @@ $container.css(styles);
             container.empty();
             container.append(noSuggestionsContainer);
 
-            if ($.isFunction(beforeRender)) {
+            if ((typeof beforeRender === 'function')) {
                 beforeRender.call(that.element, container, that.suggestions);
             }
 
@@ -1106,7 +1106,7 @@ $container.css(styles);
             if (that.hintValue !== hintValue) {
                 that.hintValue = hintValue;
                 that.hint = suggestion;
-                if ($.isFunction(onHintCallback)) {
+                if ((typeof onHintCallback === 'function')) {
                     onHintCallback.call(that.element, hintValue);
                 }
             }  
@@ -1124,7 +1124,7 @@ $container.css(styles);
         },
 
         validateOrientation: function(orientation, fallback) {
-            orientation = $.trim(orientation || '').toLowerCase();
+            orientation = String(orientation || '').trim().toLowerCase();
 
             if($.inArray(orientation, ['auto', 'bottom', 'top']) === -1){
                 orientation = fallback;
@@ -1287,7 +1287,7 @@ $container.css(styles);
             that.suggestions = [];
             that.selection = suggestion;
 
-            if ($.isFunction(onSelectCallback)) {
+            if ((typeof onSelectCallback === 'function')) {
                 onSelectCallback.call(that.element, suggestion);
             }
         },

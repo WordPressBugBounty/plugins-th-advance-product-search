@@ -27,9 +27,9 @@ function th_advance_product_search_style($thaps_frnt_custom_css=''){
 
 // max width search bar
 
-$max_width_bar = esc_html(th_advance_product_search()->get_option( 'set_form_width' ));
+$max_width_bar = absint(th_advance_product_search()->get_option( 'set_form_width' ));
 
-if($max_width_bar!==''){
+if($max_width_bar > 0){
 
 $thaps_frnt_custom_css.=".thaps-search-box{max-width:{$max_width_bar}px;}";
 
@@ -98,7 +98,9 @@ $thaps_frnt_custom_css.=" .thaps-suggestion-heading .thaps-title, .thaps-suggest
   ";
 
 $set_form_width =  absint(th_advance_product_search()->get_option( 'set_form_width' ));
+if ( $set_form_width > 0 ) {
 $thaps_frnt_custom_css.=".thaps-autocomplete-suggestions{width:{$set_form_width}px!important}";
+}
 
 
 return $thaps_frnt_custom_css;

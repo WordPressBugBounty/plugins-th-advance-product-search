@@ -175,7 +175,7 @@ THoptionAdmin.init();
          * TABS
          */
              function _plugins_tabs() {
-                        $('.tabs-list a').click(function(){
+                        $('.tabs-list a').on('click', function(){
                          $('.panel').hide();
                          $('.tabs-list a.active').removeClass('active');
                          $(this).addClass('active');
@@ -183,7 +183,7 @@ THoptionAdmin.init();
                          $(panel).fadeIn();
                          return false;  // prevents link action
                           });  // end click
-                         $('.tabs-list a:first').click();
+                         $('.tabs-list a').first().trigger('click');
                
         }
              $(document).ready(function() {

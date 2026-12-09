@@ -6,7 +6,7 @@ require_once(ABSPATH . 'wp-admin/includes/plugin.php');
 //Block registered
 /****************/
 
-function register_blocks() {
+function thaps_register_blocks() {
     $blocks = array(
         array(
             'name'           => 'th-advance-product-search/th-advance-product-search',
@@ -25,12 +25,17 @@ function register_blocks() {
     foreach ( $blocks as $block ) {
 
         
-        // Register JavaScript file
+        // Register JavaScript file. Dependencies come from the generated asset file:
+        // the old hard-coded 'wp-editor' and 'customize-controls' handles loaded the
+        // classic editor and Customizer scripts into every block editor (WP 7.x warns).
+        $asset_file = TH_ADVANCE_PRODUCT_SEARCH_PLUGIN_PATH . 'build/' . $block['script_handle'] . '.asset.php';
+        $asset      = file_exists( $asset_file ) ? include $asset_file : array();
+        $deps       = isset( $asset['dependencies'] ) ? $asset['dependencies'] : array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' );
         wp_register_script(
             $block['script_handle'],
             TH_ADVANCE_PRODUCT_SEARCH_PLUGIN_URI . 'build/' . $block['script_handle'] . '.js',
-            array( 'wp-blocks', 'wp-element', 'wp-editor','customize-controls' ),
-            filemtime( TH_ADVANCE_PRODUCT_SEARCH_PLUGIN_PATH . '/build/' . $block['script_handle'] . '.js' )
+            $deps,
+            isset( $asset['version'] ) ? $asset['version'] : TH_ADVANCE_PRODUCT_SEARCH_VERSION
         );
 
         // Register editor style
@@ -76,7 +81,7 @@ function register_blocks() {
     }
 }
 
-add_action( 'init', 'register_blocks' );
+add_action( 'init', 'thaps_register_blocks' );
 
 function th_advance_product_search_blocks_categories( $categories ) {
     return array_merge(
@@ -99,19 +104,21 @@ function th_advance_product_search_blocks_editor_assets(){
     wp_enqueue_style(
         'thaps-component-editor-css',
         TH_ADVANCE_PRODUCT_SEARCH_PLUGIN_URI . 'build/thaps-component-editor.css',
-         array(),
-         TH_ADVANCE_PRODUCT_SEARCH_VERSION,
+        array(),
+        TH_ADVANCE_PRODUCT_SEARCH_VERSION
     );
     wp_enqueue_style(
         'thaps-block-style-css',
         TH_ADVANCE_PRODUCT_SEARCH_PLUGIN_URI . 'assets/css/thaps-front-style.css',
-        TH_ADVANCE_PRODUCT_SEARCH_VERSION,
+        array(),
+        TH_ADVANCE_PRODUCT_SEARCH_VERSION
     );
    }
     wp_enqueue_style(
         'th-icon-css',
         TH_ADVANCE_PRODUCT_SEARCH_PLUGIN_URI . 'th-icon/style.css',
-        TH_ADVANCE_PRODUCT_SEARCH_VERSION,
+        array(),
+        TH_ADVANCE_PRODUCT_SEARCH_VERSION
     );
     
       

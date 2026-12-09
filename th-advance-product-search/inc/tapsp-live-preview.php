@@ -26,7 +26,7 @@
                     <div class="tapsp-searchwrapper">
                     <div class="tapsp-first tapsp-from-wrap" data-th-bg="bar_bg_clr-field" data-th-border="bar_brdr_clr-field"> 
                 <input id="tapsp-search-autocomplete-1" name="s" placeholder="Sample" class="tapsp-search-autocomplete tapsp-form-control" value="" type="text" title="Search" autocomplete="off" data-th-color="bar_text_clr-field">
-                <button id="tapsp-search-button" aria-label="<?php echo esc_attr( 'Submit', 'th-advance-product-search' ); ?>" value="Submit" type="submit" data-th-bg="bar_button_bg_clr-field" data-th-color="bar_button_txt_clr-field" data-th-bg-hover="bar_button_hvr_clr-field" data-th-color-hover="bar_button_txt_hvr_clr-field">
+                <button id="tapsp-search-button" aria-label="<?php echo esc_attr__( 'Submit', 'th-advance-product-search' ); ?>" value="Submit" type="submit" data-th-bg="bar_button_bg_clr-field" data-th-color="bar_button_txt_clr-field" data-th-bg-hover="bar_button_hvr_clr-field" data-th-color-hover="bar_button_txt_hvr_clr-field">
                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
                 </button>
                     </div>
@@ -65,7 +65,7 @@
                 <div class="th-preview-styletab">
                     <div class="tapsp-first tapsp-from-wrap"> 
                 <input id="tapsp-search-autocomplete-1" name="s" placeholder="Sample" class="tapsp-search-autocomplete tapsp-form-control" value="" type="text" title="Search" autocomplete="off">
-                <button id="tapsp-search-button" aria-label="<?php echo esc_attr( 'Submit', 'th-advance-product-search' ); ?>" value="Submit" type="submit">
+                <button id="tapsp-search-button" aria-label="<?php echo esc_attr__( 'Submit', 'th-advance-product-search' ); ?>" value="Submit" type="submit">
                      <span class="th-icon th-icon-vector-search icon-style" style="color:#fff"></span>
                 </button>
             </div>
@@ -98,7 +98,7 @@
                 <div class="th-preview-styletab">
                     <div class="tapsp-first tapsp-from-wrap"> 
                 <input id="tapsp-search-autocomplete-1" name="s" placeholder="Sample" class="tapsp-search-autocomplete tapsp-form-control" value="" type="text" title="Search" autocomplete="off">
-                <button id="tapsp-search-button" aria-label="<?php echo esc_attr( 'Submit', 'th-advance-product-search' ); ?>" value="Submit" type="submit">
+                <button id="tapsp-search-button" aria-label="<?php echo esc_attr__( 'Submit', 'th-advance-product-search' ); ?>" value="Submit" type="submit">
                      <span class="th-icon th-icon-vector-search icon-style" style="color:#fff"></span>
                 </button>
             </div>

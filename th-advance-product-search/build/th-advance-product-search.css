@@ -62,3 +62,11 @@
 }
 
 /*# sourceMappingURL=th-advance-product-search.css.map*/
+.wp-block.th-advance-product-search-wrapper .thaps-search-box.bar_style #thaps-search-button {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  flex-shrink: 0;
+  background: none;
+  border-radius: 0;
+}

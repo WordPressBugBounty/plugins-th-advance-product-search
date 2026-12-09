@@ -6,7 +6,7 @@ if (!function_exists('themehunk_admin_menu')) {
 
     add_action( 'wp_ajax_themehunk_activeplugin','themehunk_activeplugin_call');
     add_action('admin_menu',  'themehunk_admin_menu');
-    add_action( 'admin_enqueue_scripts', 'admin_scripts');
+    add_action( 'admin_enqueue_scripts', 'themehunk_thaps_admin_scripts');
 
      if ( !function_exists('themehunk_activeplugin_call') ) {
         function themehunk_activeplugin_call(){
@@ -70,9 +70,9 @@ if (!function_exists('themehunk_admin_menu')) {
         $obj->tab_page();
     }
 
-function admin_scripts( $hook ) {
+function themehunk_thaps_admin_scripts( $hook ) {
     if ($hook === 'toplevel_page_themehunk-plugins'  ) {
-      wp_enqueue_style( 'themehunk-plugin-css', THEMEHUNK_PURL . '/th-option/assets/css/started.css' );
+      wp_enqueue_style( 'themehunk-plugin-css', THEMEHUNK_PURL . '/th-option/assets/css/started.css', array(), TH_ADVANCE_PRODUCT_SEARCH_VERSION );
       wp_enqueue_script('themehunk-plugin-js', THEMEHUNK_PURL . '/th-option/assets/js/th-options.js',array( 'jquery', 'updates' ),'1', true);
 
       wp_localize_script(

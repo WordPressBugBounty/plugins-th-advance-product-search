@@ -3,8 +3,8 @@ Contributors: ThemeHunk
 Author URI: : https://www.themehunk.com/
 Tags: product search, search, live search,ajax search,woocommerce search
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.5.0
+Tested up to: 7.2
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -172,6 +172,17 @@ Change the limit with `thaps_search_rate_limit` (return `0` to turn it off), or 
 5. search analytics
 
 == Changelog ==
+
+= 1.5.1 =
+* Compatibility: Search block moved to Block API v3, so the editor can run in iframe mode with no deprecation warning.
+* Compatibility: Replaced deprecated jQuery functions ($.trim, $.isFunction, $.parseJSON, .click/.focus shorthands).
+* Fix: Search block - Bar and Flexible style button showed as a squeezed black pill in the editor.
+* Fix: Search widget was not registered and did not appear in the widget list.
+* Fix: Live search failed for non-English text when the description was cut mid-character.
+* Fix: Product suggestions now load thumbnail images instead of full-size images.
+* Fix: Possible fatal error when a product could not be loaded or WooCommerce was inactive.
+* Fix: Plugin search no longer overrides admin list table and media library searches.
+* Fix: Shortcode, widget and menu search form now submit to the selected search type (product, post or page).
 
 = 1.5.0 =
 * Fix: Fatal error on product search when "Search in Attribute" was enabled.

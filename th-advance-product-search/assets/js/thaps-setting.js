@@ -234,7 +234,7 @@
                     file_frame.on('select', function () {
                         var attachment = file_frame.state().get('selection').first().toJSON();
 
-                        if ($.trim(attachment.id) !== '') {
+                        if (String(attachment.id == null ? '' : attachment.id).trim() !== '') {
 
                             var url = typeof attachment.sizes.thumbnail === 'undefined' ? attachment.sizes.full.url : attachment.sizes.thumbnail.url;
 

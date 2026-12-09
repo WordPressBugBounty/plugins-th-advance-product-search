@@ -94,7 +94,7 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Nav_Menu' ) ):
 							<?php
 							foreach ( $this->getLayoutOptions() as $value => $name ) {
 								$selected = selected( $value, $layout, false );
-								printf( '<option %s value="%s">%s</option>', $selected, $value, $name );
+								printf( '<option %s value="%s">%s</option>', $selected, esc_attr( $value ), esc_html( $name ) );
 							}
 							?>
 						</select>
@@ -241,12 +241,12 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Nav_Menu' ) ):
 					if ($menuItems.length > 0) {
 
 						$menuItems.each(function () {
-							if ($(this).text() === '<?php echo self::SEARCH_PLACEHOLDER; ?>') {
+							if ($(this).text() === '<?php echo esc_js( self::SEARCH_PLACEHOLDER ); ?>') {
 
 								var $menuItem = $(this).closest('.menu-item');
 
-								$menuItem.find('.menu-item-title').text('TH Adavnce Search bar');
-								$menuItem.find('.item-type').text('<?php _e( 'Search bar', 'th-advance-product-search' ); ?>');
+								$menuItem.find('.menu-item-title').text('<?php echo esc_js( __( 'TH Advance Search bar', 'th-advance-product-search' ) ); ?>');
+								$menuItem.find('.item-type').text('<?php echo esc_js( __( 'Search bar', 'th-advance-product-search' ) ); ?>');
 								$menuItem.find('.menu-item-settings .edit-menu-item-title').closest('label').hide();
 								$menuItem.find('.field-url').hide();
 
