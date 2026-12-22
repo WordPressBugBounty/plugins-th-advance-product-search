@@ -4,7 +4,7 @@ Author URI: : https://www.themehunk.com/
 Tags: product search, search, live search,ajax search,woocommerce search
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -172,6 +172,9 @@ Change the limit with `thaps_search_rate_limit` (return `0` to turn it off), or 
 5. search analytics
 
 == Changelog ==
+
+= 1.5.2 =
+* Security: Search terms containing shortcode syntax are no longer executed when the search block is shown in a block widget or other filtered content.
 
 = 1.5.1 =
 * Compatibility: Search block moved to Block API v3, so the editor can run in iframe mode with no deprecation warning.

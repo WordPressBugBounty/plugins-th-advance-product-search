@@ -36,7 +36,7 @@ if(th_advance_product_search()->get_option('show_submit' )=='0'){
   th_advance_product_search_icon_style_svg('icon-style', $icon_clr);
 
 } ?>
-   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo esc_attr(get_search_query()); ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
+   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo thaps_search_query_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
 
    <?php if(th_advance_product_search()->get_option( 'show_loader' )=='0'){ ?> 
 
@@ -88,7 +88,7 @@ if(th_advance_product_search()->get_option('show_submit' )=='0'){
 <button id='thaps-search-button' value="<?php echo esc_attr_x( 'Submit','submit button', 'th-advance-product-search' ); ?>" type='submit'>  
   <?php th_advance_product_search_icon_style_svg('icon-style', $icon_clr);?>
 </button>
-   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo esc_attr(get_search_query()); ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
+   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo thaps_search_query_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
 
   <?php if(th_advance_product_search()->get_option( 'show_loader' )=='0'){ ?> 
 
@@ -127,7 +127,7 @@ if(th_advance_product_search()->get_option('show_submit' )=='0'){
 
   <?php th_advance_product_search_icon_style_svg('icon-style', $icon_clr);?>
 
-   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo esc_attr(get_search_query()); ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
+   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo thaps_search_query_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
 
   <?php if(th_advance_product_search()->get_option( 'show_loader' )=='0'){ ?> 
 
@@ -173,7 +173,7 @@ if(wp_is_mobile()){
 
   <?php th_advance_product_search_icon_style_svg('icon-style', $icon_clr);?>
 
-   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo esc_attr(get_search_query()); ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
+   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo thaps_search_query_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
 
   <?php if(th_advance_product_search()->get_option( 'show_loader' )=='0'){ ?>
 
@@ -207,7 +207,7 @@ if(wp_is_mobile()){
   <?php th_advance_product_search_icon_style_svg('icon-style', $icon_clr);?>
 </button>
 
-   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo esc_attr(get_search_query()); ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
+   <input id='thaps-search-autocomplete-<?php echo esc_attr($uniqueID); ?>' name='s' placeholder='<?php echo esc_attr(th_advance_product_search()->get_option( 'placeholder_text' ));?>' class="thaps-search-autocomplete thaps-form-control" value='<?php echo thaps_search_query_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>' type='text' title='<?php echo esc_attr_x( 'Search', 'label', 'th-advance-product-search' ); ?>' />
 
   <?php if(th_advance_product_search()->get_option( 'show_loader' )=='0'){ ?>
 
